@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #4a4a4a;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Login Screen */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff0f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 95%;
+            max-width: 350px;
+        }
+
+        h2 { color: #d81b60; margin-bottom: 20px; font-size: 1.4rem; }
+        label { display: block; text-align: left; font-size: 0.8rem; margin: 10px 0 2px 5px; color: #888; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #f3e5f5;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+            background: white;
+            color: #4a4a4a;
+        }
+
+        input:focus { border-color: #d81b60; }
+
+        button {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            width: 100%;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover { background: #e94285; }
+
+        button:active { transform: scale(0.95); }
+
+        /* Main Content - MCQ Page */
+        #main-content {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 10;
+            transition: opacity 0.8s ease;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Wish Content - 3rd Page */
+        #wish-content {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+            width: 500px;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 30px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+            background: linear-gradient(135deg, #fff5f9 0%, #fff0f6 100%);
+            border-radius: 20px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        .slide h1 {
+            color: #d81b60;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .slide p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #4a4a4a;
+            margin: 15px 0;
+        }
+
+        .slide .emoji {
+            font-size: 2.5rem;
+            margin: 15px 0;
+            display: block;
+        }
+
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d8d8d8;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #d81b60;
+            transform: scale(1.2);
+        }
+            
+        
+
+        /* Final Content - 4th Page */
+        #final-content {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideUp 1s ease-out;
+            color: #4a4a4a;
+        }
+
+        .year {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #d81b60, #8e24aa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error { color: #ff5252; font-size: 0.85rem; display: none; margin-top: 10px; font-weight: bold; }
+
+        /* Floating Sparkles */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: float 3s infinite ease-in-out;
+            font-size: 1.2rem;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* MCQ Styles */
+        .mcq-section {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .mcq-section h2 {
+            color: #d81b60;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .mcq-question {
+            font-size: 1.2rem;
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid #f3e5f5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mcq-option:hover {
+            background: rgba(216, 27, 96, 0.1);
+            border-color: #d81b60;
+            transform: translateX(5px);
+        }
+
+        .mcq-option input[type="radio"] {
+            width: auto;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #d81b60;
+        }
+
+        .mcq-option label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+            font-size: 1rem;
+            color: #4a4a4a;
+        }
+
+        .mcq-submit-btn {
+            margin-top: 20px;
+        }
+
+        .mcq-error {
+            color: #ff5252;
+            font-size: 0.85rem;
+            display: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        h1 { color: inherit; }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>Login karo pagal 🌸</h2>
+            
+            <label>NAME</label>
+            <input type="text" id="nameInput" placeholder="Enter your name">
+            
+            <label>BIRTHDATE</label>
+            <input type="date" id="dobInput" style="cursor: text;">
+            
+            <div id="errorMsg" class="error">Access Denied. Check your details!</div>
+            <button onclick="checkLogin()">Access Greeting</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="mcq-section">
+            <h2>Tum apne aap ko kya manti ho? 🤔</h2>
+            <div class="mcq-options">
+                <div class="mcq-option">
+                    <input type="radio" id="option1" name="mcq" value="Pagal">
+                    <label for="option1">Pagal</label>
+                </div>
+                <div class="mcq-option">
+                    <input type="radio" id="option2" name="mcq" value="Khoobsurat">
+                    <label for="option2">Khoobsurat</label>
+                </div>
+                <div class="mcq-option">
+                    <input type="radio" id="option3" name="mcq" value="Chudail">
+                    <label for="option3">Chudail</label>
+                </div>
+                <div class="mcq-option">
+                    <input type="radio" id="option4" name="mcq" value="All of the above">
+                    <label for="option4">All of the above</label>
+                </div>
+            </div>
+            <div id="mcqErrorMsg" class="mcq-error">Wrong answer! Try again! 😅</div>
+            <button class="mcq-submit-btn" onclick="checkMCQ()">Submit</button>
+        </div>
+    </div>
+
+    <div id="wish-content">
+        <div class="carousel" id="wishCarousel">
+            <!-- Main Wish -->
+            <div class="slide active">
+                <h1>Happy New Year! Chudail </h1>
+                <span class="year">2026</span>
+                <span class="emoji">🎉</span>
+                <p>
+                    To my dear <b>Bestie</b>,<br><br>
+                    As we step into 2026, I wish you a year filled with endless growth, 
+                    pure happiness, and all the success you deserve. You're a special person 
+                    and I'm glad to have you in my life.
+                </p>
+    
+            </div>
+        </div>
+        
+        <div class="nav-dots" id="navDots">
+            <!-- Dots will be added by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = ['✨', '🌸', '💖', '⭐'][Math.floor(Math.random() * 4)];
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        function checkLogin() {
+            // Requirements: "Aniqa" or "aniqa" and 29 Sept 2005
+            const correctDOB = "2005-09-29"; 
+            
+            const nameInput = document.getElementById('nameInput').value.trim();
+            const dobInput = document.getElementById('dobInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Check if name is Aniqa (case insensitive) and date matches
+            if (nameInput.toLowerCase() === 'aniqa' && dobInput === correctDOB) {
+                // Hide login and show main content with animation
+                document.getElementById('login-overlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-overlay').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    document.body.style.background = '#f5f5f5';
+                    setTimeout(() => {
+                        document.getElementById('main-content').style.opacity = '1';
+                    }, 50);
+                }, 500);
+                return true; // Prevent form submission
+            } else {
+                // Show error with animation
+                errorMsg.style.display = 'block';
+                errorMsg.style.animation = 'none';
+                void errorMsg.offsetWidth; // Trigger reflow
+                errorMsg.style.animation = 'shake 0.5s';
+                
+                // Small vibration effect
+                const box = document.querySelector('.login-box');
+                box.style.animation = 'none';
+                void box.offsetWidth; 
+                box.style.border = '2px solid #ff5252';
+                setTimeout(() => { box.style.border = '1px solid rgba(255, 255, 255, 0.3)'; }, 500);
+                return false; // Prevent form submission
+            }
+        }
+
+        function checkMCQ() {
+            const selectedOption = document.querySelector('input[name="mcq"]:checked');
+            const error = document.getElementById('mcqErrorMsg');
+            const correctAnswer = "Chudail";
+
+            if (!selectedOption) {
+                error.innerText = "Please select an option!";
+                error.style.display = 'block';
+                return;
+            }
+            
+            // If correct answer is selected, show the slides
+            if (selectedOption.value === correctAnswer) {
+                document.getElementById('main-content').style.display = 'none';
+                const wishContent = document.getElementById('wish-content');
+                wishContent.style.display = 'block';
+                
+                // Initialize carousel if not already done
+                if (slides.length === 0) {
+                    initCarousel();
+                }
+                
+                // Add celebration effect
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(createSparkle, i * 100);
+                }
+                return;
+            }
+
+            if (selectedOption.value === correctAnswer) {
+                // Correct answer - show final content
+                showFinalContent();
+            } else {
+                // Wrong answer
+                error.innerText = "Wrong answer! Try again! 😅";
+                error.style.display = 'block';
+                // Small vibration effect
+                const box = document.querySelector('.card');
+                box.style.animation = 'none';
+                void box.offsetWidth; 
+                box.style.border = '2px solid #ff5252';
+                setTimeout(() => { box.style.border = '1px solid rgba(255, 255, 255, 0.3)'; }, 500);
+            }
+        }
+
+        // Carousel functionality
+        let currentSlide = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const slides = [];
+        const dots = [];
+
+        function initCarousel() {
+            const carousel = document.getElementById('wishCarousel');
+            const navDots = document.getElementById('navDots');
+            slides.length = 0;
+            dots.length = 0;
+            
+            // Get all slides
+            const slideElements = carousel.querySelectorAll('.slide');
+            slideElements.forEach((slide, index) => {
+                slides.push(slide);
+                
+                // Create navigation dots
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (index === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToSlide(index));
+                navDots.appendChild(dot);
+                dots.push(dot);
+            });
+            
+            // No need for navigation events with single slide
+            
+            // No auto-advance since there's only one slide
+        }
+        
+        function handleTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+        
+        function handleTouchEnd(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }
+        
+        function handleSwipe() {
+            const swipeThreshold = 50; // Minimum distance to trigger slide change
+            
+            if (touchStartX - touchEndX > swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                prevSlide();
+            }
+        }
+        
+        function handleKeyDown(e) {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        }
+        
+        function goToSlide(index) {
+            // Update current slide
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = (index + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            
+            // Update carousel position
+            const carousel = document.getElementById('wishCarousel');
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        function showFinalContent() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('final-content').style.display = 'block';
+            
+            // Initialize carousel
+            initCarousel();
+            
+            // Add some sparkles for celebration
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createSparkle, i * 100);
+            }
+        }
+    </script>
+
+</body>
+</html>
